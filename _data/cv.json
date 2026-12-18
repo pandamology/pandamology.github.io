@@ -124,7 +124,9 @@
         }
       ],
       "year": 2026,
-      "status": "preprint"
+      "status": "preprint",
+      "arxiv": "2612.28820",
+      "url": "https://arxiv.org/pdf/2612.28820"
     },
     {
       "title": "Large values of derivatives of quadratic Dirichlet $L$-functions",
