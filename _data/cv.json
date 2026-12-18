@@ -94,6 +94,37 @@
     }
   ],
   "publications": [
+
+
+    
+    {
+      "title": "The upper tail of maximal character sums of fixed odd order",
+      "authors": [
+        {
+          "name": "Zikang Dong",
+          "url": "https://zikangdong.github.io/"
+        },
+        {
+          "name": "Ruihua Wang"
+        }
+      ],
+      "year": 2026,
+      "status": "coming soon"
+    },
+        {
+      "title": "Note on distribution of $L(1,\chi_d)$",
+      "authors": [
+        {
+          "name": "Zikang Dong",
+          "url": "https://zikangdong.github.io/"
+        },
+        {
+          "name": "Ruihua Wang"
+        }
+      ],
+      "year": 2026,
+      "status": "coming soon"
+    },
     {
       "title": "Large values of derivatives of quadratic Dirichlet $L$-functions",
       "authors": [
