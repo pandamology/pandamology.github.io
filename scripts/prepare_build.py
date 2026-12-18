@@ -96,8 +96,8 @@ def validate_cv(data):
                 if type(year) is not int or not 1000 <= year <= 9999:
                     raise ValueError(f"{label}.year: use a four-digit number")
             if section == "publications":
-                if record["status"] not in ("preprint", "accepted", "published"):
-                    raise ValueError(f"{label}.status: use preprint, accepted, or published")
+                if record["status"] not in ("coming soon", "preprint", "accepted", "published"):
+                    raise ValueError(f"{label}.status: use coming soon, preprint, accepted, or published")
                 if record["status"] in ("accepted", "published") and not record.get("journal"):
                     raise ValueError(f"{label}.journal: required for accepted/published papers")
                 if not record.get("authors") or not isinstance(record["authors"], list):

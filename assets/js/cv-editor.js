@@ -52,7 +52,7 @@
         for(const k of ['date','startDate','endDate'])if(r[k]&&!validDate(r[k]))errors.push(prefix+'：'+labels[k]+'请使用有效的 YYYY、YYYY-MM 或 YYYY-MM-DD。');
         if(['awards','presentations','teaching'].includes(s)&&typeof r.homepage!=='boolean')errors.push(prefix+'：请设置是否显示在网页列表。');
         if(s==='publications'){
-          if(!['preprint','accepted','published'].includes(r.status))errors.push(prefix+'：论文状态不正确。');
+          if(!['coming soon','preprint','accepted','published'].includes(r.status))errors.push(prefix+'：论文状态不正确。');
           if(['accepted','published'].includes(r.status)&&!r.journal?.trim())errors.push(prefix+'：接收或发表的论文需填写期刊。');
           if(!Array.isArray(r.authors)||!r.authors.length||r.authors.some(a=>!a||typeof a.name!=='string'||!a.name.trim()))errors.push(prefix+'：请按顺序填写作者姓名。');
         }
@@ -71,7 +71,7 @@
     let input;
     if(key==='homepage'){input=node('input');input.type='checkbox';input.checked=record[key]===true;}
     else if(key==='status'||key==='term'){
-      input=node('select');const options=key==='term'?{'':'未指定',Spring:'Spring（春季）',Summer:'Summer（夏季）',Fall:'Fall（秋季）',Winter:'Winter（冬季）'}:section==='publications'?{preprint:'预印本',accepted:'已接收',published:'已发表'}:{past:'已完成',upcoming:'即将举行'};
+      input=node('select');const options=key==='term'?{'':'未指定',Spring:'Spring（春季）',Summer:'Summer（夏季）',Fall:'Fall（秋季）',Winter:'Winter（冬季）'}:section==='publications'?{'coming soon':'即将公开（Coming Soon）',preprint:'预印本',accepted:'已接收',published:'已发表'}:{past:'已完成',upcoming:'即将举行'};
       if(record[key]&&!Object.hasOwn(options,record[key]))options[record[key]]=record[key];
       for(const [v,t] of Object.entries(options)){const o=node('option',t);o.value=v;input.append(o);}input.value=record[key]||'';
     }else if(['researchInterests','industrySummary','summary','note','items','description'].includes(key)){input=node('textarea');input.value=key==='items'?(record[key]||[]).join('\n'):record[key]||'';wrap.classList.add('wide');}

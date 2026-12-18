@@ -8,7 +8,7 @@ import tempfile
 import unittest
 import shutil
 
-from build_cv import make_tex, build
+from build_cv import make_tex, build, render_publications, title
 from cv_structure import BUILTIN_TITLES, layout_sections, validate_structure
 from prepare_build import ROOT, load_cv, validate_cv
 from verify_build import normalized
@@ -31,6 +31,20 @@ def sample():
 
 
 class StructureTests(unittest.TestCase):
+    def test_coming_soon_paper(self):
+        data = sample()
+        paper = {"status": "coming soon", "id": "test-coming-soon", "year": 2026,
+                 "authors": [{"name": "Test Author"}], "title": r"Note on $L(1,\chi_d)$"}
+        data["publications"] = [paper]
+        validate_cv(data)
+        tex = render_publications(data["publications"])
+        self.assertIn(r"\cvsubsection{Coming Soon}", tex)
+        self.assertNotIn("Preprints", tex)
+        self.assertEqual(tex.count(paper["title"]), 1)
+        self.assertEqual(normalized(paper["title"]), normalized("Note on L(1, χd)"))
+        self.assertNotIn(r"\input", title(r"$L(1,\input{x})$"))
+        self.assertNotIn("Coming Soon", render_publications([]))
+
     def test_legacy_defaults(self):
         data = deepcopy(load_cv(ROOT / "_data/cv.json"))
         data.pop("cvLayout", None)

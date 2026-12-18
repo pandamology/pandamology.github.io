@@ -94,10 +94,8 @@
     }
   ],
   "publications": [
-
-
-    
     {
+      "id": "publications-b843cfd5-5b31-424b-bb68-10dc0b7fd95c",
       "title": "The upper tail of maximal character sums of fixed odd order",
       "authors": [
         {
@@ -111,8 +109,9 @@
       "year": 2026,
       "status": "coming soon"
     },
-        {
-      "title": "Note on distribution of $L(1,\chi_d)$",
+    {
+      "id": "publications-226005dd-a77f-4e2c-87d8-7b725d8bc2ff",
+      "title": "Note on distribution of $L(1,\\chi_d)$",
       "authors": [
         {
           "name": "Zikang Dong",

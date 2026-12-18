@@ -11,8 +11,8 @@ The date is explicit so that a rebuild cannot silently change the CV's
 last-updated date. --as-of separately controls whether talks are upcoming;
 it defaults to --updated and should match the website's cv_as_of setting.
 Data strings are escaped as text; the only supported
-inline mathematics is a single Latin letter with an optional subscript or
-superscript, such as $T^i$. Add richer math deliberately in the renderer.
+inline mathematics is a single Latin letter with optional scripts or a
+Dirichlet L-value with a subscripted chi. Keep the allowlist explicit.
 """
 
 from __future__ import annotations
@@ -42,7 +42,12 @@ ESCAPES = {
     "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
     "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
 }
-MATH = re.compile(r"\$([A-Za-z](?:[_^](?:[A-Za-z0-9]|\{[A-Za-z0-9]+\})){0,2})\$")
+MATH = re.compile(
+    r"\$("
+    r"[A-Za-z](?:[_^](?:[A-Za-z0-9]|\{[A-Za-z0-9]+\})){0,2}"
+    r"|L\([0-9]+, *\\chi_[A-Za-z0-9]\)"
+    r")\$"
+)
 
 
 def text(value: object) -> str:
@@ -136,6 +141,7 @@ def render_publications(publications: list[dict]) -> str:
     groups = (
         ("Published and accepted papers", {"published", "accepted"}),
         ("Preprints", {"preprint"}),
+        ("Coming Soon", {"coming soon"}),
     )
     for label, statuses in groups:
         entries = [entry for entry in publications if entry["status"] in statuses]
@@ -297,7 +303,7 @@ def load_data(path: Path) -> dict:
         if not isinstance(data["basics"].get(name), str) or not data["basics"][name]:
             raise ValueError(f"Missing basics.{name}")
     for publication in data["publications"]:
-        if publication.get("status") not in {"published", "accepted", "preprint"}:
+        if publication.get("status") not in {"published", "accepted", "preprint", "coming soon"}:
             raise ValueError(f"Unknown publication status: {publication.get('status')!r}")
         if not publication.get("authors"):
             raise ValueError(f"A publication needs an ordered author list: {publication.get('id')}")

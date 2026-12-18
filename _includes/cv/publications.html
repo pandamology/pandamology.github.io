@@ -1,7 +1,17 @@
 {% assign cv_heading_level = include.level | default: 2 %}
+{% assign cv_coming_soon = site.data.cv.publications | where: 'status', 'coming soon' %}
 {% assign cv_preprints = site.data.cv.publications | where: 'status', 'preprint' %}
 {% assign cv_published_articles = site.data.cv.publications | where: 'status', 'published' %}
 {% assign cv_accepted_articles = site.data.cv.publications | where: 'status', 'accepted' %}
+
+{% if cv_coming_soon.size > 0 %}
+<h{{ cv_heading_level }}>Coming Soon</h{{ cv_heading_level }}>
+<ul>
+{% for cv_paper in cv_coming_soon %}
+  {% include cv/publication-item.html paper=cv_paper %}
+{% endfor %}
+</ul>
+{% endif %}
 
 {% if cv_preprints.size > 0 %}
 <h{{ cv_heading_level }}>Preprints</h{{ cv_heading_level }}>

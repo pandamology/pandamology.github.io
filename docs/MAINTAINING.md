@@ -73,9 +73,12 @@
 
 在 `publications` 列表中复制一条相近的记录，修改 `id`、标题、作者、年份、状态和链接。`id` 是记录的唯一标识，可使用简短英文和连字符。作者数组的顺序就是页面及 PDF 中的顺序。
 
+- `status: "coming soon"` 对应 Coming Soon 栏目，适用于尚未公开的论文。
 - `status: "preprint"`：进入预印本部分。
 - `status: "accepted"`：进入期刊论文部分，并显示已接收；同时填写 `journal`。
 - `status: "published"`：进入期刊论文部分；同时填写 `journal`。
+
+直接编辑 JSON 时，公式中的反斜杠需要写两次，例如 `"title": "Note on distribution of $L(1,\\chi_d)$"`。使用网页编辑器时只需输入一个反斜杠。
 
 论文接收后，修改原记录即可，不必再复制一条。`year` 是希望展示的年份，不会根据 arXiv 编号自动猜测。旧 `note` 如果写着 `Submitted for publication`，接收或发表时应一并删除或更新。
 
