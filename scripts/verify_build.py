@@ -56,6 +56,7 @@ def normalized(text):
     text = unicodedata.normalize("NFKC", str(text)).casefold()
     # XeLaTeX emits a Greek letter for the supported LaTeX command.
     text = re.sub(r"\\chi(?![a-z])", "χ", text)
+    text = re.sub(r"\\sigma(?![a-z])", "σ", text)
     return re.sub(r"[\W_]+", "", text)
 
 

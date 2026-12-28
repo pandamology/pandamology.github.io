@@ -45,6 +45,12 @@ class StructureTests(unittest.TestCase):
         self.assertNotIn(r"\input", title(r"$L(1,\input{x})$"))
         self.assertNotIn("Coming Soon", render_publications([]))
 
+    def test_sigma_l_value_title(self):
+        value = r"On the distribution of $L(\sigma,\chi_d)$ and $L(\sigma,\chi_p)$"
+        self.assertEqual(title(value), value)
+        self.assertEqual(normalized(value), normalized("On the distribution of L(σ,χd) and L(σ,χp)"))
+        self.assertNotIn(r"\input", title(r"$L(\sigma,\input{x})$"))
+
     def test_legacy_defaults(self):
         data = deepcopy(load_cv(ROOT / "_data/cv.json"))
         data.pop("cvLayout", None)

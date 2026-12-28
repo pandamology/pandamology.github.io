@@ -45,7 +45,7 @@ ESCAPES = {
 MATH = re.compile(
     r"\$("
     r"[A-Za-z](?:[_^](?:[A-Za-z0-9]|\{[A-Za-z0-9]+\})){0,2}"
-    r"|L\([0-9]+, *\\chi_[A-Za-z0-9]\)"
+    r"|L\((?:[0-9]+|\\sigma), *\\chi_[A-Za-z0-9]\)"
     r")\$"
 )
 
