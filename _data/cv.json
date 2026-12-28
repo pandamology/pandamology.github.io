@@ -95,8 +95,28 @@
   ],
   "publications": [
     {
+      "id": "distribution-l-values-discriminants-and-primes",
+      "title": "On the distribution of $L(\\sigma,\\chi_d)$ and $L(\\sigma,\\chi_p)$",
+      "authors": [
+        {
+          "name": "Zikang Dong",
+          "url": "https://zikangdong.github.io/"
+        },
+        {
+          "name": "Bin Feng"
+        },
+        {
+          "name": "Ruihua Wang"
+        }
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "arxiv": "2612.34299",
+      "url": "https://arxiv.org/pdf/2612.34299"
+    },
+    {
       "id": "publications-b843cfd5-5b31-424b-bb68-10dc0b7fd95c",
-      "title": "The upper tail of maximal character sums of fixed odd order",
+      "title": "Explicit bounds for odd order character sums",
       "authors": [
         {
           "name": "Zikang Dong",
